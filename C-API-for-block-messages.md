@@ -1,6 +1,6 @@
 ## A C API for Layer 2 (block messages)
 
-This simple embedded C API is built on top of the [[Layer 1 API|C-API-for-frames]] and the same restrictions apply (the API is non-reentrant and non-blocking and operates on one serial link only).
+This simple embedded C API is built on top of the [[Layer 1 API|C-API-for-frames]] and the same restrictions apply (the API is non-reentrant and non-blocking and operates on one serial link only). The API is structured this way because a microcontroller receiving a block message may not have enough RAM to buffer the whole block message but nevertheless still need to process block data. For example, it may have an SD card interface and need to receive data from a PC connected via MIN and copy it to the SD card.
 
 ### Calls from the application to the MIN layer
 
@@ -23,6 +23,11 @@ The call returns the status of the block message sending, with constants defined
 The `min_tx_block` call instructs the Layer 2 implementation to initiate the sending of a block message with the given identifier `id`. It should only be made when there is no outgoing block message underway (i.e. the `send_fragment` call has returned `TX_COMPLETED`) because interleaving of block messages is not permitted in MIN.
 
 ### Callbacks from MIN to the application
+    void min_abort_rx_block(uint8_t id);
+
+    void min_received_rx_block_fragment(uint8_t buf[], uint8_t frame_size, uint8_t id, uint8_t first, uint8_t last);
+
+The `min_received_rx_block_fragment` callback is made from the MIN layer to the application to indicate a fragment of block message data has been received correctly so far. The `first` parameter is a flag indicating that the fragment is the first part of a new block message, and the `last` parameter indicates that it is the final part of the message. The application must copy the fragment data and process it before returning.
 
     struct min_tx_fragment min_get_tx_block_fragment(uint8_t id, uint8_t first);
 
