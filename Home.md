@@ -36,7 +36,7 @@ The system designer should pay attention to the peak application data being sent
 
 ## API
 
-An [API] in C for the Frame and Block layers is defined.
+An [API in C] for the Frame and Block layers is defined.
 
 ## Reference implementations
 
