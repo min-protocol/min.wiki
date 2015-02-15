@@ -1,6 +1,24 @@
 ## Frame structure
 
+The diagram below shows the structure of a MIN frame:
+
     +------------+------------+------------+------------+------------+------------+------------+- - - - -+------------+------------+------------+------------+
     |    SOF 0   |    SOF 1   |    SOF 2   | Identifier |  Control   | Payload 0  | Payload 1  |         | Payload 14 |  Checksum  |  Checksum  |    EOF     |
     |    0xAA    |    0xAA    |    0xAA    |            |            |            |            |         |            |   (MSB)    |   (LSB)    |    0x55    |
     +------------+------------+------------+------------+------------+------------+------------+- - - - -+------------+------------+------------+------------+
+
+The three SOF (Start-of-frame) bytes are the header that mark the beginning of a frame. If three 0xAA bytes in a row are received then this always indicates a new frame has started and the receiver must prepare to receive the rest of the frame; any incomplete frame reception prior to the reception of this header must be discarded.
+
+An implementation of MIN is free to use the header to perform automatic baud rate detection (the value 0xAA in binary is 10101010 and this ensures there will be a sequence of the shortest pulses possible and hence the baud rate can be determined dynamically).
+
+The Identifier byte is an indication to the application layer on how to treat the payload. If multiple serial lines running MIN are to be connected to a single microcontroller then the system designer must allocate identifiers to the application such that each identifier is used on at most one serial line.
+
+The control byte manages the control of the reception of the frame. It is defined by the diagram below:
+
+    +------------+------------+------------+------------+------------+------------+------------+------------+
+    |  Reserved  |  Reserved  |  Reserved  |  Reserved  |  Length 3  |  Length 2  |  Length 1  |  Length 0  | 
+    |    (0)     |     (0)    |    (0)     |    (0)     |            |            |            |            |         
+    +------------+------------+------------+------------+------------+------------+------------+------------+
+
+The most-significant four bits are reserved for use in block messages ([Layer 2]). If the frame is not part of a block message then these bits must be set to zero. The bottom four bits indicate the number of payload bytes (0-15).
+
