@@ -2,6 +2,8 @@
 
 A simple embedded C API for the frame layer is defined. This is a non-blocking and non-reentrant API (i.e. it must not be called recursively or called from interrupt handlers that can interrupt it). It is also restricted to handling a single serial link (a future version of this specification may enhance the API to support multiple links).
 
+The header file that contains MIN API definitions (for both Layer 1 and Layer 2) is `min.h`.
+
 ### Calls from the application
 
 There are two calls the application can make into the MIN layer:
