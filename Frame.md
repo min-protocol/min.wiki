@@ -20,7 +20,7 @@ The three SOF (Start-of-frame) bytes are the header that mark the beginning of a
 
 An implementation of MIN is free to use the header to perform automatic baud rate detection (the value 0xAA in binary is 10101010 and this ensures there will be a sequence of the shortest pulses possible and hence the baud rate can be determined dynamically).
 
-The Identifier byte is an indication to the application layer on how to treat the payload. If multiple serial lines running MIN are to be connected to a single microcontroller then the system designer must allocate identifiers to the application such that each identifier is used on at most one serial line.
+The Identifier byte is an indication to the application layer on how to treat the payload. An identifier value of 0xFF is reserved for future MIN extensions and must not be used by the application.
 
 The Control byte manages the control of the reception of the frame. It is defined by the diagram below:
 
