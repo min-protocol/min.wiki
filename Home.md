@@ -4,16 +4,16 @@ MIN is a simple point-to-point frame based protocol designed to connect a microc
 
 ## Rationale
 
-There is often a need for a resource-constrained 8-bit microcontroller to communicate periodic signal data (e.g. temperature and speed sensor readings) reliably with another microcontroller or a PC using a UART but requiring very little resource (CPU time and RAM). MIN has been designed to meet the need for such a protocol where existing protocols using special hardware (e.g. CAN, Ethernet) or special wiring (e.g. LIN) or too much code or RAM (e.g. PPP, HDLC) aren't feasible.
+There is often a need for a microcontroller to communicate periodic signal data (e.g. temperature and speed sensor readings) reliably with another microcontroller or a PC using a UART but where RAM and CPU time are so constrained (e.g. in an 8-bit microcontroller) that existing protocols such as PPP and HDLC aren't feasible.
 
 ## Design Objectives
 
 MIN was designed to meet the following objectives:
 
 * Be implemented efficiently in C on an 8-bit microcontroller with minimal RAM (overheads measured tens of bytes, not hundreds)
-* Communicate with standard UART hardware using 8-bit characters
-* Send and receive sensor data, commands and block data to and from a PC
-* Provide 'fail silent' reliability: if a frame is passed to the application is must be received correctly, else it is discarded
+* Communicate with standard UART hardware using 8-bit characters without any special wiring requirements
+* Be able to send and receive sensor data, commands and block data to and from a PC
+* Provide 'fail silent' reliability: if a frame is passed to the application it must have been received correctly, else it is discarded
 * Be run in 'open loop' with minimal state: not to need negative or positive acknowledgements or require inter-frame and inter-character timing constraints 
 
 ## Protocol layers
