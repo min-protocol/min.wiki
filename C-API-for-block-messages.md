@@ -16,7 +16,17 @@ A fragment will be up to 15 bytes of application data. The MIN framing overhead 
 
 The call returns the status of the block message sending, with constants defined as follows:
 
-- `SENDING_FIRST`: A block message transmission is beginning
-- `SENDING_REST`: A block message transmission is ongoing
-- `TX_COMPLETED`: No block message transmission is happening
+- `SENDING_FIRST` A block message transmission is beginning
+- `SENDING_REST` A block message transmission is ongoing
+- `TX_COMPLETED` No block message transmission is happening
+
+    void start_sending(uint8_t id);
+
+The `start_sending` call instructs the Layer 2 implementation to initiate the sending of a block message with the given identifier `id`. It should only be made when there is no outgoing block message underway (i.e. the `send_fragment` call has returned `TX_COMPLETED`) because interleaving of block messages is not permitted in MIN.
+
+### Callbacks from MIN to the application
+
+    uint8_t *get_tx_block_fragment(uint8_t id, uint8_t first, uint8_t *last, uint8_t *length)
+
+The `get_tx_block_fragment` callback is made to request the application supply a piece of the given block message. The `first` parameter indicates whether the application should start the fragment from the beginning of the block message. The function returns a structure that contains three members:
 
