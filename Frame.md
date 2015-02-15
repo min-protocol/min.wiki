@@ -29,7 +29,7 @@ The Control byte manages the control of the reception of the frame. It is define
     |    (0)     |     (0)    |    (0)     |    (0)     |            |            |            |            |         
     +------------+------------+------------+------------+------------+------------+------------+------------+
 
-The most-significant four bits are reserved for use in block messages ([[Layer 2|layer2]]). If a frame is not part of a block message then these bits must be set to zero. The bottom four bits indicate the number of payload bytes.
+The most-significant four bits are reserved for use in block messages ([Layer 2] (Block)). If a frame is not part of a block message then these bits must be set to zero. The bottom four bits indicate the number of payload bytes.
 
 The payload of a frame can be up to 15 bytes (a zero-byte payload frame is permitted and will typically be used by the application to indicate an event has occurred). The payload bytes used to encode sensor and command data as words greater than a byte must be stored in network order. Network order is big endian (i.e. most significant byte transmitted first). The specific placement of words within a frame is determined by the application layer.
 
@@ -56,4 +56,3 @@ A received frame is valid if and only if all of the following are true:
 * All discarded stuff bytes have the value 0x55
 
 An invalid frame is always discarded and never passed up to a higher layer.
-
