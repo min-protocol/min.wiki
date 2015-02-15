@@ -20,6 +20,18 @@ The control byte manages the control of the reception of the frame. It is define
     |    (0)     |     (0)    |    (0)     |    (0)     |            |            |            |            |         
     +------------+------------+------------+------------+------------+------------+------------+------------+
 
-The most-significant four bits are reserved for use in block messages ([[Layer 2|layer2]])frame is not part of a block message then these bits must be set to zero. The bottom four bits indicate the number of payload bytes (0-15).
+The most-significant four bits are reserved for use in block messages ([[Layer 2|layer2]]). If a frame is not part of a block message then these bits must be set to zero. The bottom four bits indicate the number of payload bytes.
 
-The payload of a frame can be up to 15 bytes. A zero-byte payload frame is permitted and will typically be used by the application to indicate an event has occurred. The payload bytes encode sensor and command data. Data that is larger than a byte will span several payload bytes and must be stored in big endian format (i.e. most significant byte transmitted first). The allocation of data within a frame is otherwise determined by the application.
+The payload of a frame can be up to 15 bytes (a zero-byte payload frame is permitted and will typically be used by the application to indicate an event has occurred). The payload bytes used to encode sensor and command data as words greater than a byte must be stored in network order. Network order is big endian (i.e. most significant byte transmitted first). The specific placement of words within a frame is determined by the application layer.
+
+The checksum is a 16-bit number transmitted in network order and is computed over the Identifier, Control and Payload bytes.
+
+The EOF (end-of-frame) byte indicates the frame reception has completed and that the receiving software can pass the frame up to a higher layer if the frame is well-formed.
+
+## Byte stuffing
+
+In order to prevent any part of the frame body transmitting three 0xAA bytes in a row (and thus producing a false SOF header) the frame body (identifier, control, payload and checksum) is subject to byte stuffing as follows:
+
+- For the transmission of a frame body if two 0xAA bytes in a row are transmitted a stuff byte with value 0x55 is inserted into the transmitted byte stream.
+- For the reception of a frame body if two 0xAA bytes in a row are received then the next received byte is discarded.
+
