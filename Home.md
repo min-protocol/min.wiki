@@ -1,10 +1,10 @@
-# MIN (Microcontroller Interconnect Network)
+# Microcontroller Interconnect Network (MIN) version 1.0
 
 MIN is a simple point-to-point frame based protocol designed to connect a microcontroller to a PC (or other microcontroller).
 
 ## Rationale
 
-There is often a need for a resource-constrained 8-bit microcontroller to communicate periodic signal data (e.g. temperature and speed sensor readings) reliably with another microcontroller or a PC using a UART in such a way as to require little resource (CPU time and RAM). Existing protocols using special hardware (e.g. CAN, Ethernet) are not suitable. Nor are RAM-hungry protocols such as PPP or SLIP.
+There is often a need for a resource-constrained 8-bit microcontroller to communicate periodic signal data (e.g. temperature and speed sensor readings) reliably with another microcontroller or a PC using a UART but requiring very little resource (CPU time and RAM). MIN has been designed to meet the need for such a protocol where existing protocols using special hardware (e.g. CAN, Ethernet) or special wiring (e.g. LIN) or too much code or RAM (e.g. PPP, HDLC) aren't feasible.
 
 ## Design Objectives
 
@@ -27,6 +27,8 @@ There are four layers to the protocol:
 * [Layer 2] (Block). To support the exchange of an arbitrary length block of data this layer specifies how a sequence of frames with the same ID are used to implement block messages.
 
 * Layer 3 (Application). The application as specified by the system designer. This defines the meaning of payload data (for both frames and block messages) and imposes timeouts, acknowledgements, etc. The implementation of an application layer is not part of the MIN specification (MIN is designed to be well-suited to periodic transmission of state-based sensor data so that if a frame is lost due to transient errors then another transmission of the state will occur in due course).
+
+Layer 2 is optional and only needed if the application needs to send or receive block data messages.
 
 ## Flow control
 
