@@ -34,9 +34,9 @@ There is no flow control specified in MIN (neither CTS/DTS nor XON/OFF). Since M
 
 The system designer should pay attention to the peak application data being sent to either ensure that the buffer space allocated is always sufficient to hold the data in the worst-case scenario or to ensure the application can tolerate frame loss in peak situations.
 
-## C API
+## API
 
-A [C API] for the Frame and Block layers is defined.
+An [API] in C for the Frame and Block layers is defined.
 
 ## Reference implementations
 
