@@ -46,7 +46,7 @@ In order to prevent any part of the frame body transmitting three 0xAA bytes in 
 
 ## Checksum and frame validity
 
-The checksum algorithm used for MIN is the 15-bit version of [Fletcher’s checksum](https://en.wikipedia.org/wiki/Fletcher's_checksum).
+The checksum algorithm used for MIN is the 16-bit version of [Fletcher’s checksum](https://en.wikipedia.org/wiki/Fletcher's_checksum#Fletcher-16).
 
 A received frame is valid if and only if all of the following are true:
 
