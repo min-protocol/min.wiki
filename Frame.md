@@ -20,5 +20,6 @@ The control byte manages the control of the reception of the frame. It is define
     |    (0)     |     (0)    |    (0)     |    (0)     |            |            |            |            |         
     +------------+------------+------------+------------+------------+------------+------------+------------+
 
-The most-significant four bits are reserved for use in block messages ([Layer 2]). If the frame is not part of a block message then these bits must be set to zero. The bottom four bits indicate the number of payload bytes (0-15).
+The most-significant four bits are reserved for use in block messages ([Layer 2|Layer 2]). If the frame is not part of a block message then these bits must be set to zero. The bottom four bits indicate the number of payload bytes (0-15).
 
+The payload of a frame can be up to 15 bytes. A zero-byte payload frame is permitted and will typically be used by the application to indicate an event has occurred. The payload bytes encode sensor and command data. Data that is larger than a byte will span several payload bytes and must be stored in big endian format (i.e. most significant byte transmitted first). The allocation of data within a frame is otherwise determined by the application.
