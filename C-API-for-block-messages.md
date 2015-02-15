@@ -16,7 +16,7 @@ A fragment will be up to 15 bytes of application data. The MIN framing overhead 
 
 The call returns the status of the block message sending, with constants defined as follows:
 
-`SENDING_FIRST`: A block message transmission is beginning
-`SENDING_REST`: A block message transmission is ongoing
-`TX_COMPLETED`: No block message transmission is happening
+- `SENDING_FIRST`: A block message transmission is beginning
+- `SENDING_REST`: A block message transmission is ongoing
+- `TX_COMPLETED`: No block message transmission is happening
 
