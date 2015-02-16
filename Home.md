@@ -12,7 +12,7 @@ MIN was designed to meet the following objectives:
 
 * Be implemented efficiently in C on an 8-bit microcontroller with minimal RAM (overheads measured tens of bytes, not hundreds)
 * Communicate with standard UART hardware using 8-bit characters without any special wiring requirements
-* Be able to send and receive sensor data, commands and block data to and from a PC
+* Be able to send and receive sensor data and commands to and from a PC
 * Provide 'fail silent' reliability: if a frame is passed to the application it must have been received correctly, else it is discarded
 * Be run in 'open loop' with minimal state: not to need negative or positive acknowledgements or require inter-frame and inter-character timing constraints 
 
