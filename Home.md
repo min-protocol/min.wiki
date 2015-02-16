@@ -34,7 +34,7 @@ The system designer should pay attention to the peak application data being sent
 
 ## API
 
-A [[C API for Layer 1|C-API-for-frames)]] is defined.
+A [[C API for Layer 1|C-API-for-frames]] is defined.
 
 ## Reference implementations
 
