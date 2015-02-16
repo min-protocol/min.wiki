@@ -18,13 +18,13 @@ MIN was designed to meet the following objectives:
 
 ## Protocol layers
 
-There are four layers to the protocol:
+There are three layers to the protocol:
 
-* [Layer 0] (Bit). This is the UART setup. *Layer 0 does not specify the baud rate* - the specific baud rate is determined by the application hardware and software. Note that the protocol is specifically designed to allow a device to auto-detect the baud rate used by the other end.
+* [Layer 0] (Bit). This is the UART setup. The specific baud rate is determined by the application hardware and software. But MIN has been designed to allow a device to auto-detect the baud rate used by the other end.
 
 * [Layer 1] (Frame). Frames contain a payload of 0-15 bytes, with a three byte header, a single byte ID for the application to use to determine the meaning of the payload, a single control byte to indicate length, a 16-bit checksum and single byte end-of-frame marker. 
 
-* [Layer 2] (Application). The application as specified by the system designer. This defines the meaning of payload data (for both frames and block messages) and imposes timeouts, acknowledgements, etc. The implementation of an application layer is not part of the MIN specification (MIN is designed to be well-suited to periodic transmission of state-based sensor data so that if a frame is lost due to transient errors then another transmission of the state will occur in due course).
+* [Layer 2] (Application). The application as specified by the system designer. This defines the meaning of payload data and imposes any desired timeouts, acknowledgements, etc. The implementation of an application layer is not part of the MIN specification (MIN is designed to be well-suited to periodic transmission of state-based sensor data so that if a frame is lost due to transient errors then another transmission of the state will occur in due course).
 
 ## Flow control
 
