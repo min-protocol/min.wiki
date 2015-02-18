@@ -36,6 +36,7 @@ The system designer should pay attention to the peak application data being sent
 
 A [[C API for Layer 1|C-API-for-frames]] is defined.
 
-## Reference implementations
+## Reference implementations and test programs
 
-Two reference implementations are given. One is in C and designed to fit the resource requirements of 8-bit microcontrollers. The other is in Python and designed to run on a PC and be used for testing or further development.
+Two reference implementations are given. One is in C and designed to fit the resource requirements of 8-bit microcontrollers. The other is in Python and designed to run on a PC and be used for testing or further development. Both are used in a test program that illustrates MIN being used with an [Arduino Mega 2560 board and some breadboard I/O](https://kentindell.wordpress.com/2015/02/18/micrcontroller-interconnect-network-min-version-1-0/).
+
