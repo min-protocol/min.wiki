@@ -44,6 +44,9 @@ Two reference implementations are given. One is in C and designed to fit the res
 
 There are additional features of MIN, including:
 
-1. A transport layer for carrying block or stream data.
-2. A signals layer where the carrying of up to 32-bit data is formalised (with a JSON definition for describing signals so that tools can generate layer 2 code automatically, with a run-time protocol for interrogating a MIN system to extract the details of the signals).
-3. Autobaud library so one system can automatically connect to the other end.
+* A transport layer for carrying block or stream data.
+* A signals layer where the carrying of up to 32-bit data is formalised (with a JSON definition for describing signals and their packing into MIN frames).
+* A tools to autogenerate layer 2 code for signal handling using the JSON description.
+* A a run-time protocol for interrogating a MIN system to extract the JSON for its configuration.
+* A LUA-based dissector for Wireshark (with support for signals by reading the JSON signals and frame description).
+* Autobaud algorithm so a PC can automatically select the baud rate to talk to a MIN embedded system (where the PC cannot sample the RX pin).
