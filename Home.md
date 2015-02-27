@@ -40,3 +40,10 @@ A [[C API for Layer 1|C-API-for-frames]] is defined.
 
 Two reference implementations are given. One is in C and designed to fit the resource requirements of 8-bit microcontrollers. The other is in Python and designed to run on a PC and be used for testing or further development. Both are used in a test program that illustrates MIN being used with an [Arduino Mega 2560 board and some breadboard I/O](https://kentindell.wordpress.com/2015/02/18/micrcontroller-interconnect-network-min-version-1-0/).
 
+## Future improvements
+
+There are additional features of MIN, including:
+
+1. A transport layer for carrying block or stream data.
+2. A signals layer where the carrying of up to 32-bit data is formalised (with a JSON definition for describing signals so that tools can generate layer 2 code automatically, with a run-time protocol for interrogating a MIN system to extract the details of the signals).
+3. Autobaud library so one system can automatically connect to the other end.
