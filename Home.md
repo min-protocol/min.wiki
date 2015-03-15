@@ -45,7 +45,7 @@ Two reference implementations are given. One is in C and designed to fit the res
 There are additional features of MIN, including:
 
 * A transport layer for carrying block or stream data.
-* A signals layer where the carrying of up to 32-bit data is formalised (with a JSON definition for describing signals and their packing into MIN frames).
+* A [[signals layer]] where the carrying of up to 32-bit data is formalised (with a JSON definition for describing signals and their packing into MIN frames).
 * A tools to autogenerate layer 2 code for signal handling using the JSON description.
 * A a run-time protocol for interrogating a MIN system to extract the JSON for its configuration.
 * A LUA-based dissector for Wireshark (with support for signals by reading the JSON signals and frame description).
