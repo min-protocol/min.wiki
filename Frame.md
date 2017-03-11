@@ -3,37 +3,32 @@
 A MIN frame consists of the following fields:
 
 * Start of frame (3 bytes)
-* Identifier (1 byte)
-* Control (1 byte)
+* Identifier/Control (1 byte)
+* Length (1 byte)
 * Payload (up to 15 bytes)
 * Checksum (2 bytes)
 * End of frame (1 byte)
 
 It is shown in the diagram below:
 
-    +------------+------------+------------+------------+------------+------------+------------+- - - - -+------------+------------+------------+------------+
-    |    SOF 0   |    SOF 1   |    SOF 2   | Identifier |  Control   | Payload 0  | Payload 1  |         | Payload 14 |  Checksum  |  Checksum  |    EOF     |
-    |    0xAA    |    0xAA    |    0xAA    |            |            |            |            |         |            |   (MSB)    |   (LSB)    |    0x55    |
-    +------------+------------+------------+------------+------------+------------+------------+- - - - -+------------+------------+------------+------------+
+    +------------+------------+------------+------------+------------+------------+------------+-----------+----------+------------+------------+------------+------------+
+    |    SOF 0   |    SOF 1   |    SOF 2   | ID/control | (Sequence) |  Length    | Data 0     | Data 1    |          | Data 255   |  Checksum  |  Checksum  |    EOF     |
+    |    0xAA    |    0xAA    |    0xAA    |            |            |            |            |           |          |            |   (MSB)    |   (LSB)    |    0x55    |
+    +------------+------------+------------+------------+------------+------------+------------+-----------+----------+------------+------------+------------+------------+
 
 The three SOF (Start-of-frame) bytes are the header that mark the beginning of a frame. If three 0xAA bytes in a row are received then this always indicates a new frame has started and the receiver must prepare to receive the rest of the frame; any incomplete frame reception prior to the reception of this header must be discarded.
 
 An implementation of MIN is free to use the header to perform automatic baud rate detection (the value 0xAA in binary is 10101010 and this ensures there will be a sequence of the shortest pulses possible and hence the baud rate can be determined dynamically).
 
-The Identifier byte is an indication to the application layer on how to treat the payload. An identifier value of 0xFF is reserved for future MIN extensions and must not be used by the application.
+The Identifier/Control byte is an indication to the application layer on how to treat the payload. The top two bits are reserved for the protocol: bit 7 indicates if the frame is handled under the transport protocol. Bit 6 is reserved and must be 0. Bits 0-5 are for the application programmer to use.
 
-The Control byte manages the control of the reception of the frame. It is defined by the diagram below:
+The Sequence byte is used by the transport protocol and only present if the top bit of the Identifier/Control byte is 1.
 
-    +------------+------------+------------+------------+------------+------------+------------+------------+
-    |  Reserved  |  Reserved  |  Reserved  |  Reserved  |  Length 3  |  Length 2  |  Length 1  |  Length 0  | 
-    |    (0)     |     (0)    |    (0)     |    (0)     |            |            |            |            |         
-    +------------+------------+------------+------------+------------+------------+------------+------------+
+The Length byte manages the control of the reception of the frame.
 
-The most-significant four bits are reserved for use in a future version of MIN that supports block messages. For MIN version 1.0 these bits must be set to zero. The bottom four bits indicate the number of payload bytes.
+The payload of a frame can be up to 255 bytes (a zero-byte payload frame is permitted and will typically be used by the application to indicate an event has occurred). The payload bytes used to encode sensor and command data as words greater than a byte must be stored in network order. Network order is big endian (i.e. most significant byte transmitted first). The specific placement of words within a frame is determined by the application layer.
 
-The payload of a frame can be up to 15 bytes (a zero-byte payload frame is permitted and will typically be used by the application to indicate an event has occurred). The payload bytes used to encode sensor and command data as words greater than a byte must be stored in network order. Network order is big endian (i.e. most significant byte transmitted first). The specific placement of words within a frame is determined by the application layer.
-
-The Checksum is a 16-bit number transmitted in network order and is computed over the Identifier, Control and Payload bytes.
+The Checksum is a 32-bit CRC transmitted in network order and is computed over the Identifier, Sequence, Length and Payload bytes.
 
 The EOF (end-of-frame) byte indicates the frame reception has completed and that the receiving software can pass the frame up to a higher layer if the frame is well-formed.
 
@@ -46,13 +41,13 @@ In order to prevent any part of the frame body transmitting three 0xAA bytes in 
 
 ## Checksum and frame validity
 
-The checksum algorithm used for MIN is the 16-bit version of [Fletcher’s checksum](https://en.wikipedia.org/wiki/Fletcher's_checksum#Fletcher-16).
+The checksum algorithm used for MIN is the 32-bit CRC with an initial value of 0.
 
 A received frame is valid if and only if all of the following are true:
 
-* The checksum calculated over the Identifier, Control, and Payload bytes match the received checksum
+* The calculated checksum matched the received checksum
 * The SOF bytes at the beginning of the frame have the value 0xAA
 * The EOF byte at the end of the frame (as delimited by the number of payload bytes) has the value 0x55
 * All discarded stuff bytes have the value 0x55
 
-An invalid frame is always discarded and never passed up to a higher layer.
+An invalid frame is always discarded and never passed up to a higher layer. The transport protocol ensures dropped frames are retransmitted.
