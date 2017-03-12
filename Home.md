@@ -1,4 +1,4 @@
-# Microcontroller Interconnect Network (MIN) version 1.0
+# Microcontroller Interconnect Network (MIN) version 2.0
 
 MIN is a simple point-to-point frame based protocol designed to connect a microcontroller to a PC (or other microcontroller).
 
