@@ -5,7 +5,7 @@ A MIN frame consists of the following fields:
 * Start of frame (3 bytes)
 * Identifier/Control (1 byte)
 * Length (1 byte)
-* Payload (up to 15 bytes)
+* Payload (up to 255 bytes)
 * Checksum (4 bytes)
 * End of frame (1 byte)
 
