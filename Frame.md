@@ -11,10 +11,10 @@ A MIN frame consists of the following fields:
 
 It is shown in the diagram below:
 
-    +------------+------------+------------+------------+------------+------------+------------+-----------+----------+------------+------------+------------+------------+
-    |    SOF 0   |    SOF 1   |    SOF 2   | ID/control | (Sequence) |  Length    | Data 0     | Data 1    |          | Data 255   |  Checksum  |  Checksum  |    EOF     |
-    |    0xAA    |    0xAA    |    0xAA    |            |            |            |            |           |          |            |   (MSB)    |   (LSB)    |    0x55    |
-    +------------+------------+------------+------------+------------+------------+------------+-----------+----------+------------+------------+------------+------------+
+    +------------+------------+------------+------------+------------+------------+------------+-----------+----------+------------+------------+------------+------------+------------+------------+
+    |    SOF 0   |    SOF 1   |    SOF 2   | ID/control | (Sequence) |  Length    | Data 0     | Data 1    |          | Data 255   |  Checksum  |  Checksum  |  Checksum  |  Checksum  |    EOF     |
+    |    0xAA    |    0xAA    |    0xAA    |            |            |            |            |           |          |            |   (MSB)    |            |            |   (LSB)    |    0x55    |
+    +------------+------------+------------+------------+------------+------------+------------+-----------+----------+------------+------------+------------+------------+------------+------------+
 
 The three SOF (Start-of-frame) bytes are the header that mark the beginning of a frame. If three 0xAA bytes in a row are received then this always indicates a new frame has started and the receiver must prepare to receive the rest of the frame; any incomplete frame reception prior to the reception of this header must be discarded.
 
