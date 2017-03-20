@@ -38,6 +38,8 @@ A [[C API for Layer 1|C-API-for-frames]] is defined.
 
 Two reference implementations are given. One is in C and designed to fit the resource requirements of 8-bit microcontrollers. The other is in Python and designed to run on a PC and be used for testing or further development.
 
+An [example program](https://github.com/min-protocol/min/wiki/Running-the-example-program) running on an Arduino board and a host PC is also provided.
+
 ## Future improvements
 
 There are additional features of MIN, including:
