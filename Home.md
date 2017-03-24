@@ -30,15 +30,17 @@ There is no flow control specified in MIN (neither CTS/DTS nor XON/OFF). Since M
 
 The system designer should pay attention to the peak application data being sent to either ensure that the buffer space allocated is always sufficient to hold the data in the worst-case scenario or to ensure the application can tolerate frame loss in peak situations.
 
-## API
-
-A [[C API for Layer 1|C-API-for-frames]] is defined.
-
 ## Reference implementations and test programs
 
 Two reference implementations are given. One is in C and designed to fit the resource requirements of 8-bit microcontrollers. The other is in Python and designed to run on a PC and be used for testing or further development.
 
 An [example program](https://github.com/min-protocol/min/wiki/Running-the-example-program) running on an Arduino board and a host PC is also provided.
+
+## Soak test
+
+There is a soak test included for Arduino and a Python host. The term 'soak' isn't quite appropriate: light moistening would be a better word since the Arduino USB CDC support is flaky and the connection will die after a few minutes of being hammered (it can be re-enabled by disconnecting the native USB cable and reconnecting). 
+
+The soak test includes faking line noise to ensure that frames are sometimes dropped and so tests the protocol recovers properly from that.
 
 ## Future improvements
 
