@@ -34,7 +34,7 @@ The programmer is responsible for obtaining the data from the port and passing i
 
 The MIN layer will make callbacks into the application to indicate certain events must be handled. The following call obtains the time and is called if the transport protocol is running:
 
-    void min_tx_byte(uint8_t port, uint8_t byte);
+    void min_time_ms(void);
 
 This call is made by MIN to pass a successfully received frame to the application:
 
